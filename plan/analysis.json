@@ -1,0 +1,2225 @@
+{
+ "T": 185,
+ "TE": 190.33,
+ "sdE": 4.29,
+ "varE": 18.39,
+ "deadline_idx": 196,
+ "base_date": "Fri Sep 17, 2027",
+ "scen": [
+  {
+   "label": "-2\u03c3",
+   "days": 181.8,
+   "date": "Tue Sep 14, 2027",
+   "vs_base": -3.2,
+   "margin": 14.2,
+   "p": 2.3
+  },
+  {
+   "label": "-1\u03c3",
+   "days": 186.0,
+   "date": "Mon Sep 20, 2027",
+   "vs_base": 1.0,
+   "margin": 10.0,
+   "p": 15.9
+  },
+  {
+   "label": "Expected (TE)",
+   "days": 190.3,
+   "date": "Fri Sep 24, 2027",
+   "vs_base": 5.3,
+   "margin": 5.7,
+   "p": 50.0
+  },
+  {
+   "label": "+1\u03c3",
+   "days": 194.6,
+   "date": "Fri Oct 1, 2027",
+   "vs_base": 9.6,
+   "margin": 1.4,
+   "p": 84.1
+  },
+  {
+   "label": "+2\u03c3",
+   "days": 198.9,
+   "date": "Thu Oct 7, 2027",
+   "vs_base": 13.9,
+   "margin": -2.9,
+   "p": 97.7
+  }
+ ],
+ "p_base": 10.7,
+ "p_dead": 90.7,
+ "mc": {
+  "mean": 190.6,
+  "sd": 4.61,
+  "p_base": 10.7,
+  "p_dead": 87.2,
+  "p90": 196.7,
+  "p90date": "Oct 5"
+ },
+ "driving": [
+  "2.1",
+  "2.2",
+  "3.1",
+  "3.3",
+  "3.4",
+  "4.3",
+  "4.5",
+  "5.3",
+  "5.4",
+  "5.7",
+  "6.4",
+  "7.5",
+  "7.6",
+  "7.8",
+  "8.2",
+  "8.5",
+  "9.3",
+  "9.5",
+  "9.6",
+  "10.1",
+  "10.2",
+  "10.3",
+  "11.1",
+  "11.2",
+  "11.3"
+ ],
+ "crit": [
+  "2.1",
+  "2.2",
+  "3.1",
+  "3.3",
+  "3.4",
+  "4.1",
+  "4.3",
+  "4.5",
+  "5.3",
+  "5.4",
+  "5.7",
+  "6.4",
+  "7.5",
+  "7.6",
+  "7.8",
+  "8.2",
+  "8.5",
+  "9.3",
+  "9.5",
+  "9.6",
+  "10.1",
+  "10.2",
+  "10.3",
+  "11.1",
+  "11.2",
+  "11.3"
+ ],
+ "acts": [
+  {
+   "id": "1.1",
+   "name": "Project kickoff",
+   "m": 0,
+   "preds": [],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 0,
+   "ef": 0,
+   "ls": 0,
+   "lf": 0,
+   "tf": 0
+  },
+  {
+   "id": "1.2",
+   "name": "Develop project plan and WBS",
+   "m": 10,
+   "preds": [
+    [
+     "1.1",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 9,
+   "p": 12,
+   "te": 10.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 0,
+   "ef": 10,
+   "ls": 4,
+   "lf": 14,
+   "tf": 4
+  },
+  {
+   "id": "1.3",
+   "name": "Establish cost baseline and EVM system",
+   "m": 8,
+   "preds": [
+    [
+     "1.2",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 7,
+   "p": 10,
+   "te": 8.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 10,
+   "ef": 18,
+   "ls": 14,
+   "lf": 22,
+   "tf": 4
+  },
+  {
+   "id": "1.4",
+   "name": "Build risk register and mitigation plans",
+   "m": 5,
+   "preds": [
+    [
+     "1.2",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 4,
+   "p": 6,
+   "te": 5.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 10,
+   "ef": 15,
+   "ls": 17,
+   "lf": 22,
+   "tf": 7
+  },
+  {
+   "id": "1.5",
+   "name": "Project plan approved (PMP baseline)",
+   "m": 0,
+   "preds": [
+    [
+     "1.3",
+     "FS",
+     0
+    ],
+    [
+     "1.4",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 18,
+   "ef": 18,
+   "ls": 22,
+   "lf": 22,
+   "tf": 4
+  },
+  {
+   "id": "1.6",
+   "name": "Monthly EVM reporting and schedule control",
+   "m": 163,
+   "preds": [
+    [
+     "1.5",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "loe",
+   "risk": null,
+   "o": 163,
+   "p": 163,
+   "te": 163,
+   "sd": 0,
+   "var": 0,
+   "es": 18,
+   "ef": 181,
+   "ls": 22,
+   "lf": 185,
+   "tf": 4
+  },
+  {
+   "id": "2.1",
+   "name": "Confirm business case and value proposition",
+   "m": 3,
+   "preds": [
+    [
+     "1.1",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 2,
+   "p": 4,
+   "te": 3.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 0,
+   "ef": 3,
+   "ls": 0,
+   "lf": 3,
+   "tf": 0
+  },
+  {
+   "id": "2.2",
+   "name": "Stakeholder needs interviews (employees, HR, advisors)",
+   "m": 7,
+   "preds": [
+    [
+     "2.1",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 6,
+   "p": 9,
+   "te": 7.166666666666667,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 3,
+   "ef": 10,
+   "ls": 3,
+   "lf": 10,
+   "tf": 0
+  },
+  {
+   "id": "2.3",
+   "name": "Business objectives and stakeholder needs approved",
+   "m": 0,
+   "preds": [
+    [
+     "2.2",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 10,
+   "ef": 10,
+   "ls": 10,
+   "lf": 10,
+   "tf": 0
+  },
+  {
+   "id": "3.1",
+   "name": "Functional requirements: vesting, tax, comparison",
+   "m": 8,
+   "preds": [
+    [
+     "2.3",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 7,
+   "p": 10,
+   "te": 8.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 10,
+   "ef": 18,
+   "ls": 10,
+   "lf": 18,
+   "tf": 0
+  },
+  {
+   "id": "3.2",
+   "name": "Nonfunctional requirements: accuracy, security, accessibility",
+   "m": 7,
+   "preds": [
+    [
+     "2.3",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 6,
+   "p": 9,
+   "te": 7.166666666666667,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 10,
+   "ef": 17,
+   "ls": 15,
+   "lf": 22,
+   "tf": 5
+  },
+  {
+   "id": "3.3",
+   "name": "AI explanation layer requirements and guardrails",
+   "m": 4,
+   "preds": [
+    [
+     "3.1",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 3,
+   "p": 5,
+   "te": 4.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 18,
+   "ef": 22,
+   "ls": 18,
+   "lf": 22,
+   "tf": 0
+  },
+  {
+   "id": "3.4",
+   "name": "Requirements baseline review",
+   "m": 2,
+   "preds": [
+    [
+     "3.3",
+     "FS",
+     0
+    ],
+    [
+     "3.2",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 1,
+   "p": 3,
+   "te": 2.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 22,
+   "ef": 24,
+   "ls": 22,
+   "lf": 24,
+   "tf": 0
+  },
+  {
+   "id": "3.5",
+   "name": "System requirements baselined",
+   "m": 0,
+   "preds": [
+    [
+     "3.4",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 24,
+   "ef": 24,
+   "ls": 24,
+   "lf": 24,
+   "tf": 0
+  },
+  {
+   "id": "4.1",
+   "name": "System architecture and interface definition",
+   "m": 8,
+   "preds": [
+    [
+     "3.5",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 7,
+   "p": 10,
+   "te": 8.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 24,
+   "ef": 32,
+   "ls": 24,
+   "lf": 32,
+   "tf": 0
+  },
+  {
+   "id": "4.2",
+   "name": "Data model and reference-data design (stock price, IRS)",
+   "m": 7,
+   "preds": [
+    [
+     "3.5",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 6,
+   "p": 9,
+   "te": 7.166666666666667,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 24,
+   "ef": 31,
+   "ls": 26,
+   "lf": 33,
+   "tf": 2
+  },
+  {
+   "id": "4.3",
+   "name": "Threat model and access-control design",
+   "m": 6,
+   "preds": [
+    [
+     "4.1",
+     "SS",
+     3
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 5,
+   "p": 8,
+   "te": 6.166666666666667,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 27,
+   "ef": 33,
+   "ls": 27,
+   "lf": 33,
+   "tf": 0
+  },
+  {
+   "id": "4.4",
+   "name": "UX wireframes and clickable prototype",
+   "m": 10,
+   "preds": [
+    [
+     "3.5",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 8,
+   "p": 13,
+   "te": 10.166666666666666,
+   "sd": 0.8333333333333334,
+   "var": 0.6944444444444445,
+   "es": 24,
+   "ef": 34,
+   "ls": 48,
+   "lf": 58,
+   "tf": 24
+  },
+  {
+   "id": "4.5",
+   "name": "Architecture review",
+   "m": 2,
+   "preds": [
+    [
+     "4.3",
+     "FS",
+     0
+    ],
+    [
+     "4.2",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 1,
+   "p": 3,
+   "te": 2.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 33,
+   "ef": 35,
+   "ls": 33,
+   "lf": 35,
+   "tf": 0
+  },
+  {
+   "id": "4.6",
+   "name": "Architecture and design baseline",
+   "m": 0,
+   "preds": [
+    [
+     "4.5",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 35,
+   "ef": 35,
+   "ls": 35,
+   "lf": 35,
+   "tf": 0
+  },
+  {
+   "id": "5.1",
+   "name": "Cloud environment and CI/CD pipeline",
+   "m": 8,
+   "preds": [
+    [
+     "4.6",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 7,
+   "p": 10,
+   "te": 8.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 35,
+   "ef": 43,
+   "ls": 37,
+   "lf": 45,
+   "tf": 2
+  },
+  {
+   "id": "5.2",
+   "name": "Sprint planning and architecture oversight (Phases 4-6)",
+   "m": 50,
+   "preds": [
+    [
+     "4.6",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "loe",
+   "risk": null,
+   "o": 50,
+   "p": 50,
+   "te": 50,
+   "sd": 0,
+   "var": 0,
+   "es": 35,
+   "ef": 85,
+   "ls": 38,
+   "lf": 88,
+   "tf": 3
+  },
+  {
+   "id": "5.3",
+   "name": "RSU vesting engine",
+   "m": 10,
+   "preds": [
+    [
+     "4.6",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 8,
+   "p": 13,
+   "te": 10.166666666666666,
+   "sd": 0.8333333333333334,
+   "var": 0.6944444444444445,
+   "es": 35,
+   "ef": 45,
+   "ls": 35,
+   "lf": 45,
+   "tf": 0
+  },
+  {
+   "id": "5.4",
+   "name": "ISO and NSO vesting and forfeiture logic",
+   "m": 10,
+   "preds": [
+    [
+     "5.3",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "H",
+   "o": 8,
+   "p": 15,
+   "te": 10.5,
+   "sd": 1.1666666666666667,
+   "var": 1.3611111111111114,
+   "es": 45,
+   "ef": 55,
+   "ls": 45,
+   "lf": 55,
+   "tf": 0
+  },
+  {
+   "id": "5.5",
+   "name": "Manual benchmark test cases",
+   "m": 8,
+   "preds": [
+    [
+     "4.6",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 7,
+   "p": 10,
+   "te": 8.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 35,
+   "ef": 43,
+   "ls": 37,
+   "lf": 45,
+   "tf": 2
+  },
+  {
+   "id": "5.6",
+   "name": "Automated regression suite for calculations",
+   "m": 10,
+   "preds": [
+    [
+     "5.5",
+     "FS",
+     0
+    ],
+    [
+     "5.1",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 8,
+   "p": 13,
+   "te": 10.166666666666666,
+   "sd": 0.8333333333333334,
+   "var": 0.6944444444444445,
+   "es": 43,
+   "ef": 53,
+   "ls": 45,
+   "lf": 55,
+   "tf": 2
+  },
+  {
+   "id": "5.7",
+   "name": "Engine validation against manual benchmarks, to the cent",
+   "m": 5,
+   "preds": [
+    [
+     "5.4",
+     "FS",
+     0
+    ],
+    [
+     "5.6",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "H",
+   "o": 4,
+   "p": 8,
+   "te": 5.333333333333333,
+   "sd": 0.6666666666666666,
+   "var": 0.4444444444444444,
+   "es": 55,
+   "ef": 60,
+   "ls": 55,
+   "lf": 60,
+   "tf": 0
+  },
+  {
+   "id": "5.8",
+   "name": "Vesting engine validated (Month 3)",
+   "m": 0,
+   "preds": [
+    [
+     "5.7",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 60,
+   "ef": 60,
+   "ls": 60,
+   "lf": 60,
+   "tf": 0
+  },
+  {
+   "id": "6.1",
+   "name": "Stock-price and IRS reference-data pipeline",
+   "m": 12,
+   "preds": [
+    [
+     "4.6",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 10,
+   "p": 16,
+   "te": 12.333333333333334,
+   "sd": 1.0,
+   "var": 1.0,
+   "es": 35,
+   "ef": 47,
+   "ls": 48,
+   "lf": 60,
+   "tf": 13
+  },
+  {
+   "id": "6.2",
+   "name": "Tax-treatment logic (RSU, ISO, NSO)",
+   "m": 15,
+   "preds": [
+    [
+     "4.6",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "H",
+   "o": 12,
+   "p": 22,
+   "te": 15.666666666666666,
+   "sd": 1.6666666666666667,
+   "var": 2.777777777777778,
+   "es": 35,
+   "ef": 50,
+   "ls": 40,
+   "lf": 55,
+   "tf": 5
+  },
+  {
+   "id": "6.3",
+   "name": "Tax SME review against IRS publications",
+   "m": 5,
+   "preds": [
+    [
+     "6.2",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 4,
+   "p": 6,
+   "te": 5.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 50,
+   "ef": 55,
+   "ls": 55,
+   "lf": 60,
+   "tf": 5
+  },
+  {
+   "id": "6.4",
+   "name": "Stay-versus-leave comparison model",
+   "m": 8,
+   "preds": [
+    [
+     "5.8",
+     "FS",
+     0
+    ],
+    [
+     "6.3",
+     "FS",
+     0
+    ],
+    [
+     "6.1",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 7,
+   "p": 10,
+   "te": 8.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 60,
+   "ef": 68,
+   "ls": 60,
+   "lf": 68,
+   "tf": 0
+  },
+  {
+   "id": "6.5",
+   "name": "Comparison model regression tests",
+   "m": 6,
+   "preds": [
+    [
+     "6.4",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 5,
+   "p": 8,
+   "te": 6.166666666666667,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 68,
+   "ef": 74,
+   "ls": 82,
+   "lf": 88,
+   "tf": 14
+  },
+  {
+   "id": "6.6",
+   "name": "Comparison functions verified",
+   "m": 0,
+   "preds": [
+    [
+     "6.5",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 74,
+   "ef": 74,
+   "ls": 88,
+   "lf": 88,
+   "tf": 14
+  },
+  {
+   "id": "7.1",
+   "name": "Front end: core input screens and navigation",
+   "m": 10,
+   "preds": [
+    [
+     "4.6",
+     "FS",
+     0
+    ],
+    [
+     "4.4",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 8,
+   "p": 13,
+   "te": 10.166666666666666,
+   "sd": 0.8333333333333334,
+   "var": 0.6944444444444445,
+   "es": 35,
+   "ef": 45,
+   "ls": 58,
+   "lf": 68,
+   "tf": 23
+  },
+  {
+   "id": "7.2",
+   "name": "Front end: stay-versus-leave results and charts",
+   "m": 8,
+   "preds": [
+    [
+     "7.1",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 7,
+   "p": 10,
+   "te": 8.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 45,
+   "ef": 53,
+   "ls": 68,
+   "lf": 76,
+   "tf": 23
+  },
+  {
+   "id": "7.3",
+   "name": "Front end: accessibility (WCAG) and mobile layouts",
+   "m": 7,
+   "preds": [
+    [
+     "7.2",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 6,
+   "p": 9,
+   "te": 7.166666666666667,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 53,
+   "ef": 60,
+   "ls": 76,
+   "lf": 83,
+   "tf": 23
+  },
+  {
+   "id": "7.4",
+   "name": "Usability test round 1",
+   "m": 5,
+   "preds": [
+    [
+     "7.3",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 4,
+   "p": 6,
+   "te": 5.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 60,
+   "ef": 65,
+   "ls": 83,
+   "lf": 88,
+   "tf": 23
+  },
+  {
+   "id": "7.5",
+   "name": "AI explanation layer: prompt architecture and guardrails",
+   "m": 10,
+   "preds": [
+    [
+     "6.4",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "H",
+   "o": 8,
+   "p": 15,
+   "te": 10.5,
+   "sd": 1.1666666666666667,
+   "var": 1.3611111111111114,
+   "es": 68,
+   "ef": 78,
+   "ls": 68,
+   "lf": 78,
+   "tf": 0
+  },
+  {
+   "id": "7.6",
+   "name": "AI layer integration with calculation outputs",
+   "m": 10,
+   "preds": [
+    [
+     "7.5",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "H",
+   "o": 8,
+   "p": 15,
+   "te": 10.5,
+   "sd": 1.1666666666666667,
+   "var": 1.3611111111111114,
+   "es": 78,
+   "ef": 88,
+   "ls": 78,
+   "lf": 88,
+   "tf": 0
+  },
+  {
+   "id": "7.7",
+   "name": "AI explanation layer integrated (Month 5)",
+   "m": 0,
+   "preds": [
+    [
+     "7.6",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 88,
+   "ef": 88,
+   "ls": 106,
+   "lf": 106,
+   "tf": 18
+  },
+  {
+   "id": "7.8",
+   "name": "Front-end integration with engine and AI services",
+   "m": 10,
+   "preds": [
+    [
+     "7.6",
+     "FS",
+     0
+    ],
+    [
+     "7.4",
+     "FS",
+     0
+    ],
+    [
+     "6.6",
+     "FS",
+     0
+    ],
+    [
+     "5.2",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 8,
+   "p": 13,
+   "te": 10.166666666666666,
+   "sd": 0.8333333333333334,
+   "var": 0.6944444444444445,
+   "es": 88,
+   "ef": 98,
+   "ls": 88,
+   "lf": 98,
+   "tf": 0
+  },
+  {
+   "id": "7.9",
+   "name": "Integrated system prototype",
+   "m": 0,
+   "preds": [
+    [
+     "7.8",
+     "FS",
+     0
+    ],
+    [
+     "8.1",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 98,
+   "ef": 98,
+   "ls": 98,
+   "lf": 98,
+   "tf": 0
+  },
+  {
+   "id": "8.1",
+   "name": "V&V plan and test procedures",
+   "m": 10,
+   "preds": [
+    [
+     "3.5",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 9,
+   "p": 12,
+   "te": 10.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 24,
+   "ef": 34,
+   "ls": 88,
+   "lf": 98,
+   "tf": 64
+  },
+  {
+   "id": "8.2",
+   "name": "System and interface verification testing",
+   "m": 12,
+   "preds": [
+    [
+     "7.9",
+     "FS",
+     0
+    ],
+    [
+     "8.1",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 10,
+   "p": 16,
+   "te": 12.333333333333334,
+   "sd": 1.0,
+   "var": 1.0,
+   "es": 98,
+   "ef": 110,
+   "ls": 98,
+   "lf": 110,
+   "tf": 0
+  },
+  {
+   "id": "8.3",
+   "name": "Security testing (SAST/DAST and penetration test)",
+   "m": 8,
+   "preds": [
+    [
+     "7.9",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "M",
+   "o": 7,
+   "p": 10,
+   "te": 8.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 98,
+   "ef": 106,
+   "ls": 102,
+   "lf": 110,
+   "tf": 4
+  },
+  {
+   "id": "8.4",
+   "name": "AI output accuracy review before pilot",
+   "m": 6,
+   "preds": [
+    [
+     "7.9",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "H",
+   "o": 5,
+   "p": 9,
+   "te": 6.333333333333333,
+   "sd": 0.6666666666666666,
+   "var": 0.4444444444444444,
+   "es": 98,
+   "ef": 104,
+   "ls": 104,
+   "lf": 110,
+   "tf": 6
+  },
+  {
+   "id": "8.5",
+   "name": "Defect resolution and regression",
+   "m": 8,
+   "preds": [
+    [
+     "8.2",
+     "FS",
+     0
+    ],
+    [
+     "8.3",
+     "FS",
+     0
+    ],
+    [
+     "8.4",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "H",
+   "o": 6,
+   "p": 12,
+   "te": 8.333333333333334,
+   "sd": 1.0,
+   "var": 1.0,
+   "es": 110,
+   "ef": 118,
+   "ls": 110,
+   "lf": 118,
+   "tf": 0
+  },
+  {
+   "id": "8.6",
+   "name": "Requirements verification complete",
+   "m": 0,
+   "preds": [
+    [
+     "8.5",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 118,
+   "ef": 118,
+   "ls": 118,
+   "lf": 118,
+   "tf": 0
+  },
+  {
+   "id": "8.7",
+   "name": "Extension decision gate ($250K / 3 months)",
+   "m": 0,
+   "preds": [
+    [
+     "8.6",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 118,
+   "ef": 118,
+   "ls": 118,
+   "lf": 118,
+   "tf": 0
+  },
+  {
+   "id": "9.1",
+   "name": "User guidance and disclaimers",
+   "m": 10,
+   "preds": [
+    [
+     "7.9",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 9,
+   "p": 12,
+   "te": 10.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 98,
+   "ef": 108,
+   "ls": 111,
+   "lf": 121,
+   "tf": 13
+  },
+  {
+   "id": "9.2",
+   "name": "Pilot recruitment (100+ users)",
+   "m": 15,
+   "preds": [
+    [
+     "7.7",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "H",
+   "o": 12,
+   "p": 22,
+   "te": 15.666666666666666,
+   "sd": 1.6666666666666667,
+   "var": 2.777777777777778,
+   "es": 88,
+   "ef": 103,
+   "ls": 106,
+   "lf": 121,
+   "tf": 18
+  },
+  {
+   "id": "9.3",
+   "name": "Pilot environment deployment",
+   "m": 3,
+   "preds": [
+    [
+     "8.7",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 2,
+   "p": 4,
+   "te": 3.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 118,
+   "ef": 121,
+   "ls": 118,
+   "lf": 121,
+   "tf": 0
+  },
+  {
+   "id": "9.4",
+   "name": "Pilot readiness approved",
+   "m": 0,
+   "preds": [
+    [
+     "9.3",
+     "FS",
+     0
+    ],
+    [
+     "9.1",
+     "FS",
+     0
+    ],
+    [
+     "9.2",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 121,
+   "ef": 121,
+   "ls": 121,
+   "lf": 121,
+   "tf": 0
+  },
+  {
+   "id": "9.5",
+   "name": "Pilot test with 100+ users",
+   "m": 20,
+   "preds": [
+    [
+     "9.4",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "H",
+   "o": 16,
+   "p": 30,
+   "te": 21.0,
+   "sd": 2.3333333333333335,
+   "var": 5.4444444444444455,
+   "es": 121,
+   "ef": 141,
+   "ls": 121,
+   "lf": 141,
+   "tf": 0
+  },
+  {
+   "id": "9.6",
+   "name": "Pilot feedback analysis",
+   "m": 5,
+   "preds": [
+    [
+     "9.5",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 4,
+   "p": 6,
+   "te": 5.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 141,
+   "ef": 146,
+   "ls": 141,
+   "lf": 146,
+   "tf": 0
+  },
+  {
+   "id": "9.7",
+   "name": "Pilot complete (Month 7)",
+   "m": 0,
+   "preds": [
+    [
+     "9.6",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 146,
+   "ef": 146,
+   "ls": 146,
+   "lf": 146,
+   "tf": 0
+  },
+  {
+   "id": "10.1",
+   "name": "Resolve pilot issues",
+   "m": 15,
+   "preds": [
+    [
+     "9.7",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "H",
+   "o": 12,
+   "p": 22,
+   "te": 15.666666666666666,
+   "sd": 1.6666666666666667,
+   "var": 2.777777777777778,
+   "es": 146,
+   "ef": 161,
+   "ls": 146,
+   "lf": 161,
+   "tf": 0
+  },
+  {
+   "id": "10.2",
+   "name": "Final regression and release readiness review",
+   "m": 5,
+   "preds": [
+    [
+     "10.1",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 4,
+   "p": 6,
+   "te": 5.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 161,
+   "ef": 166,
+   "ls": 161,
+   "lf": 166,
+   "tf": 0
+  },
+  {
+   "id": "10.3",
+   "name": "Production deployment and monitoring",
+   "m": 5,
+   "preds": [
+    [
+     "10.2",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 4,
+   "p": 6,
+   "te": 5.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 166,
+   "ef": 171,
+   "ls": 166,
+   "lf": 171,
+   "tf": 0
+  },
+  {
+   "id": "10.4",
+   "name": "Launch communications and user documentation",
+   "m": 10,
+   "preds": [
+    [
+     "9.7",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 9,
+   "p": 12,
+   "te": 10.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 146,
+   "ef": 156,
+   "ls": 161,
+   "lf": 171,
+   "tf": 15
+  },
+  {
+   "id": "10.5",
+   "name": "Public launch (Month 9)",
+   "m": 0,
+   "preds": [
+    [
+     "10.3",
+     "FS",
+     0
+    ],
+    [
+     "10.4",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 171,
+   "ef": 171,
+   "ls": 171,
+   "lf": 171,
+   "tf": 0
+  },
+  {
+   "id": "11.1",
+   "name": "Post-launch monitoring and feedback review",
+   "m": 10,
+   "preds": [
+    [
+     "10.5",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 9,
+   "p": 12,
+   "te": 10.166666666666666,
+   "sd": 0.5,
+   "var": 0.25,
+   "es": 171,
+   "ef": 181,
+   "ls": 171,
+   "lf": 181,
+   "tf": 0
+  },
+  {
+   "id": "11.2",
+   "name": "Improvement backlog and updated requirements",
+   "m": 5,
+   "preds": [
+    [
+     "11.1",
+     "SS",
+     5
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 4,
+   "p": 6,
+   "te": 5.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 176,
+   "ef": 181,
+   "ls": 176,
+   "lf": 181,
+   "tf": 0
+  },
+  {
+   "id": "11.3",
+   "name": "Project closeout and lessons learned",
+   "m": 4,
+   "preds": [
+    [
+     "11.1",
+     "FS",
+     0
+    ],
+    [
+     "11.2",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "w",
+   "risk": "L",
+   "o": 3,
+   "p": 5,
+   "te": 4.0,
+   "sd": 0.3333333333333333,
+   "var": 0.1111111111111111,
+   "es": 181,
+   "ef": 185,
+   "ls": 181,
+   "lf": 185,
+   "tf": 0
+  },
+  {
+   "id": "11.4",
+   "name": "Project complete",
+   "m": 0,
+   "preds": [
+    [
+     "11.3",
+     "FS",
+     0
+    ],
+    [
+     "1.6",
+     "FS",
+     0
+    ]
+   ],
+   "kind": "ms",
+   "risk": null,
+   "o": 0,
+   "p": 0,
+   "te": 0,
+   "sd": 0,
+   "var": 0,
+   "es": 185,
+   "ef": 185,
+   "ls": 185,
+   "lf": 185,
+   "tf": 0
+  }
+ ],
+ "nc": [
+  {
+   "id": "1.2",
+   "name": "Develop project plan and WBS",
+   "m": 10,
+   "tf": 4,
+   "slip": 2,
+   "merge": "11.4",
+   "chain": [
+    "1.2",
+    "1.3",
+    "1.5",
+    "1.6"
+   ],
+   "sig": 4.3,
+   "z": 0.9,
+   "status": "High",
+   "ci": 0
+  },
+  {
+   "id": "1.3",
+   "name": "Establish cost baseline and EVM system",
+   "m": 8,
+   "tf": 4,
+   "slip": 2,
+   "merge": "11.4",
+   "chain": [
+    "1.2",
+    "1.3",
+    "1.5",
+    "1.6"
+   ],
+   "sig": 4.3,
+   "z": 0.9,
+   "status": "High",
+   "ci": 0
+  },
+  {
+   "id": "1.4",
+   "name": "Build risk register and mitigation plans",
+   "m": 5,
+   "tf": 7,
+   "slip": 1,
+   "merge": "11.4",
+   "chain": [
+    "1.2",
+    "1.4",
+    "1.5",
+    "1.6"
+   ],
+   "sig": 4.3,
+   "z": 1.6,
+   "status": "Watch",
+   "ci": 0
+  },
+  {
+   "id": "3.2",
+   "name": "Nonfunctional requirements: accuracy, security, accessibility",
+   "m": 7,
+   "tf": 5,
+   "slip": 2,
+   "merge": "3.4",
+   "chain": [
+    "3.2"
+   ],
+   "sig": 0.8,
+   "z": 6.4,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "4.2",
+   "name": "Data model and reference-data design (stock price, IRS)",
+   "m": 7,
+   "tf": 2,
+   "slip": 2,
+   "merge": "4.5",
+   "chain": [
+    "4.2"
+   ],
+   "sig": 0.7,
+   "z": 2.8,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "4.4",
+   "name": "UX wireframes and clickable prototype",
+   "m": 10,
+   "tf": 24,
+   "slip": 3,
+   "merge": "7.8",
+   "chain": [
+    "4.4",
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4"
+   ],
+   "sig": 2.8,
+   "z": 8.6,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "5.1",
+   "name": "Cloud environment and CI/CD pipeline",
+   "m": 8,
+   "tf": 2,
+   "slip": 2,
+   "merge": "5.7",
+   "chain": [
+    "5.1",
+    "5.6"
+   ],
+   "sig": 1.7,
+   "z": 1.2,
+   "status": "Watch",
+   "ci": 7
+  },
+  {
+   "id": "5.5",
+   "name": "Manual benchmark test cases",
+   "m": 8,
+   "tf": 2,
+   "slip": 2,
+   "merge": "5.7",
+   "chain": [
+    "5.5",
+    "5.6"
+   ],
+   "sig": 1.7,
+   "z": 1.2,
+   "status": "Watch",
+   "ci": 7
+  },
+  {
+   "id": "5.6",
+   "name": "Automated regression suite for calculations",
+   "m": 10,
+   "tf": 2,
+   "slip": 3,
+   "merge": "5.7",
+   "chain": [
+    "5.5",
+    "5.6"
+   ],
+   "sig": 1.7,
+   "z": 1.2,
+   "status": "Watch",
+   "ci": 14
+  },
+  {
+   "id": "6.1",
+   "name": "Stock-price and IRS reference-data pipeline",
+   "m": 12,
+   "tf": 13,
+   "slip": 4,
+   "merge": "6.4",
+   "chain": [
+    "6.1"
+   ],
+   "sig": 1.9,
+   "z": 6.9,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "6.2",
+   "name": "Tax-treatment logic (RSU, ISO, NSO)",
+   "m": 15,
+   "tf": 5,
+   "slip": 7,
+   "merge": "6.4",
+   "chain": [
+    "6.2",
+    "6.3"
+   ],
+   "sig": 2.3,
+   "z": 2.2,
+   "status": "Low",
+   "ci": 1
+  },
+  {
+   "id": "6.3",
+   "name": "Tax SME review against IRS publications",
+   "m": 5,
+   "tf": 5,
+   "slip": 1,
+   "merge": "6.4",
+   "chain": [
+    "6.2",
+    "6.3"
+   ],
+   "sig": 2.3,
+   "z": 2.2,
+   "status": "Low",
+   "ci": 1
+  },
+  {
+   "id": "6.5",
+   "name": "Comparison model regression tests",
+   "m": 6,
+   "tf": 14,
+   "slip": 2,
+   "merge": "7.8",
+   "chain": [
+    "6.5",
+    "6.6"
+   ],
+   "sig": 1.7,
+   "z": 8.1,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "7.1",
+   "name": "Front end: core input screens and navigation",
+   "m": 10,
+   "tf": 23,
+   "slip": 3,
+   "merge": "7.8",
+   "chain": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4"
+   ],
+   "sig": 2.6,
+   "z": 8.8,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "7.2",
+   "name": "Front end: stay-versus-leave results and charts",
+   "m": 8,
+   "tf": 23,
+   "slip": 2,
+   "merge": "7.8",
+   "chain": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4"
+   ],
+   "sig": 2.6,
+   "z": 8.8,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "7.3",
+   "name": "Front end: accessibility (WCAG) and mobile layouts",
+   "m": 7,
+   "tf": 23,
+   "slip": 2,
+   "merge": "7.8",
+   "chain": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4"
+   ],
+   "sig": 2.6,
+   "z": 8.8,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "7.4",
+   "name": "Usability test round 1",
+   "m": 5,
+   "tf": 23,
+   "slip": 1,
+   "merge": "7.8",
+   "chain": [
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4"
+   ],
+   "sig": 2.6,
+   "z": 8.8,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "8.1",
+   "name": "V&V plan and test procedures",
+   "m": 10,
+   "tf": 64,
+   "slip": 2,
+   "merge": "7.9",
+   "chain": [
+    "8.1"
+   ],
+   "sig": 2.6,
+   "z": 24.6,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "9.2",
+   "name": "Pilot recruitment (100+ users)",
+   "m": 15,
+   "tf": 18,
+   "slip": 7,
+   "merge": "9.4",
+   "chain": [
+    "7.7",
+    "9.2"
+   ],
+   "sig": 2.4,
+   "z": 7.6,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "8.3",
+   "name": "Security testing (SAST/DAST and penetration test)",
+   "m": 8,
+   "tf": 4,
+   "slip": 2,
+   "merge": "8.5",
+   "chain": [
+    "8.3"
+   ],
+   "sig": 1.1,
+   "z": 3.6,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "8.4",
+   "name": "AI output accuracy review before pilot",
+   "m": 6,
+   "tf": 6,
+   "slip": 3,
+   "merge": "8.5",
+   "chain": [
+    "8.4"
+   ],
+   "sig": 1.2,
+   "z": 5.0,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "9.1",
+   "name": "User guidance and disclaimers",
+   "m": 10,
+   "tf": 13,
+   "slip": 2,
+   "merge": "9.4",
+   "chain": [
+    "9.1"
+   ],
+   "sig": 1.5,
+   "z": 8.5,
+   "status": "Low",
+   "ci": 0
+  },
+  {
+   "id": "10.4",
+   "name": "Launch communications and user documentation",
+   "m": 10,
+   "tf": 15,
+   "slip": 2,
+   "merge": "10.5",
+   "chain": [
+    "10.4"
+   ],
+   "sig": 1.8,
+   "z": 8.3,
+   "status": "Low",
+   "ci": 0
+  }
+ ],
+ "crit_index": {
+  "1.2": 0,
+  "1.3": 0,
+  "1.4": 0,
+  "2.1": 100,
+  "2.2": 100,
+  "3.1": 100,
+  "3.2": 0,
+  "3.3": 100,
+  "3.4": 100,
+  "4.1": 100,
+  "4.2": 0,
+  "4.3": 100,
+  "4.4": 0,
+  "4.5": 100,
+  "5.1": 7,
+  "5.3": 85,
+  "5.4": 85,
+  "5.5": 7,
+  "5.6": 14,
+  "5.7": 99,
+  "6.1": 0,
+  "6.2": 1,
+  "6.3": 1,
+  "6.4": 100,
+  "6.5": 0,
+  "7.1": 0,
+  "7.2": 0,
+  "7.3": 0,
+  "7.4": 0,
+  "7.5": 100,
+  "7.6": 100,
+  "7.8": 100,
+  "8.1": 0,
+  "9.2": 0,
+  "8.2": 100,
+  "8.3": 0,
+  "8.4": 0,
+  "8.5": 100,
+  "9.1": 0,
+  "9.3": 100,
+  "9.5": 100,
+  "9.6": 100,
+  "10.1": 100,
+  "10.2": 100,
+  "10.3": 100,
+  "10.4": 0,
+  "11.1": 100,
+  "11.2": 42,
+  "11.3": 100
+ }
+}

@@ -1,0 +1,10 @@
+.DS_Store
+# Private team material and graded assignment files stay local
+team/
+assignments/
+# Working copies
+*.backup-*.html
+presentation_script_2min.md
+presentation_script_5min_v4.md
+design_prompt.md
+source/
