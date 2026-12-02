@@ -1429,7 +1429,7 @@ function render(plan, A, opt, source) {
     <p class="intro">You enter your equity grant and a job offer, and Vestige shows you:</p>
     <div class="how"><div><span class="n">1</span><b>What you keep and forfeit</b><span class="d">A vesting engine for RSUs, ISOs and NSOs.</span></div><div><span class="n">2</span><b>What you owe in tax</b><span class="d">Tax rules built into the calculation.</span></div><div><span class="n">3</span><b>Stay versus leave</b><span class="d">Your current job and the offer, side by side.</span></div><div><span class="n">4</span><b>A plain-English explanation</b><span class="d">AI only explains the numbers. It never calculates them. Share the result with HR or a financial advisor.</span></div></div></section>
   <section aria-label="The problem"><div class="sechead"><h2>The problem</h2><p class="sub">Most people with equity cannot work out what they lose by changing jobs. Leaving 2.5 years into a 4-year vest forfeits about $15,000 of a $40,000 grant.</p></div>
-    <div class="facts">${PROBLEM.map(([e, b, t]) => `<div class="card fact"><span class="eyebrow">${e}</span><b>${b}</b><span class="s">${t}</span></div>`).join("")}</div></section>
+    <div class="facts">${PROBLEM.map(([e, b, t]) => `<div class="card fact"><span class="eyebrow">${e}</span><b>${b}</b><span class="s">${t}</span></div>`).join("")}</div><p class="note-s">Sources: Morgan Stanley at Work (2023), NCEO and Rutgers (2022), Carta (2022), Ledgy (2025).</p></section>
   <section aria-label="Plan and ask"><div class="sechead"><h2>The plan and the ask</h2></div>
     <div class="facts">
       <div class="card fact t-blue"><span class="eyebrow">Duration</span><b>${plural(plan.nDays, "working day")}</b><span class="s">Monday to Friday calendar</span></div>
