@@ -376,6 +376,11 @@ h2 { font-size: 19px; font-weight: 600; color: var(--navy); }
 .top .btn { background: var(--blue-2); color: #fff; }
 .top .btn:hover { background: #5592dc; }
 
+/* readability pass */
+.fact.appr b { font-size: 18px; line-height: 1.3; }
+.sechead { margin-bottom: 4px; }
+.sechead .sub { max-width: 90ch; }
+
 /* product statement at the top of view 1 */
 .whatis { display: flex; flex-direction: column; gap: 8px; padding-bottom: 4px; }
 .whatis .lead { font-size: 24px; line-height: 1.35; font-weight: 600; color: var(--navy); max-width: 46ch; margin: 0; }
@@ -1409,9 +1414,9 @@ function render(plan, A, opt, source) {
   const TINT = { good: "green", warn: "amber", serious: "orange", critical: "rose" };
   const pk = peakStaff(plan);
   P.overview = `<section aria-label="What Vestige is" class="whatis"><span class="eyebrow">What Vestige is</span><p class="lead">Vestige shows employees with stock options or RSUs what they keep, what they forfeit and what they owe in tax if they leave their job, before they decide.</p><p class="sub">Enter your equity grant and a job offer. A rule-based engine calculates vesting, forfeiture and tax, compares staying with leaving, and AI explains the result in plain English. Web and mobile.</p></section>
-  <section aria-label="The problem"><div class="sechead"><h2>The problem</h2><p class="sub">Equity is common, but few people can work out what changing jobs costs them. For example, leaving 2.5 years into a 4-year vest forfeits about $15,000 of a $40,000 grant.</p></div>
+  <section aria-label="The problem"><div class="sechead"><h2>The problem</h2><p class="sub">Example: leave 2.5 years into a 4-year vest and you forfeit $15,000 of a $40,000 grant.</p></div>
     <div class="facts">${PROBLEM.map(([e, b, t]) => `<div class="card fact"><span class="eyebrow">${e}</span><b>${b}</b><span class="s">${t}</span></div>`).join("")}</div></section>
-  <section aria-label="Plan and ask"><div class="sechead"><h2>The plan and the ask</h2><p class="sub">The plan to build Vestige as a web and mobile tool, read from ${esc(source)}.</p></div>
+  <section aria-label="Plan and ask"><div class="sechead"><h2>The plan and the ask</h2></div>
     <div class="facts">
       <div class="card fact t-blue"><span class="eyebrow">Duration</span><b>${plural(plan.nDays, "working day")}</b><span class="s">Monday to Friday calendar</span></div>
       <div class="card fact t-green"><span class="eyebrow">Start and finish</span><b>${fmtDate(plan.projStart)} to ${fmtDate(A.finishDate)}</b><span class="s">${A.finishDate.getFullYear()} · ${A.marginDays >= 0 ? `${fmtDays(A.marginDays)} inside the ${opt.months}-month limit` : `${fmtDays(-A.marginDays)} past the limit`}</span></div>
@@ -1442,19 +1447,19 @@ function render(plan, A, opt, source) {
       <div class="pts"><b>−${f.impact.toFixed(1)}</b><span>${DIM_NAMES[f.dim]}</span></div></li>`).join("")}</ol>` : `<div class="card allgood">${pill("good", "All clear")}</div>`}</section>`;
 
   // ---- scope, OpsCon, stakeholders
-  P.scope = `<section><div class="sechead"><h2>Scope</h2><p class="sub">What Vestige does and does not do. Each in-scope item is built by a WBS work package.</p></div>
+  P.scope = `<section><div class="sechead"><h2>Scope</h2><p class="sub">Each in-scope item is built by a WBS package.</p></div>
     <div class="two even"><div class="card chart"><div class="legend"><span class="title">In scope</span><span>Built in WBS</span></div>
       <ul class="scope-l">${SCOPE_IN.map(([n, w]) => `<li><span>${n}</span><span class="w">${w}</span></li>`).join("")}</ul></div>
     <div class="card chart"><div class="legend"><span class="title">Out of scope</span></div>
       <ul class="scope-l out">${SCOPE_OUT.map(n => `<li><span>${n}</span></li>`).join("")}</ul></div></div></section>
-  <section><div class="sechead"><h2>Operations concept (OpsCon)</h2><p class="sub">How an employee uses Vestige. The math is rule-based; the AI only explains it.</p></div>
+  <section><div class="sechead"><h2>Operations concept (OpsCon)</h2><p class="sub">The math is rule-based. AI only explains it.</p></div>
     <ol class="ops">${OPSCON.map(([h, d, w], i) => `<li class="card"><span class="ops-n">Step ${i + 1}</span><b>${h}</b><span class="s">${d}</span>${w ? `<span class="ops-w">WBS ${w}</span>` : ""}</li>`).join("")}</ol>
     <p class="ops-note"><b>Users:</b> employees with equity (primary); HR, career coaches and advisors (secondary). <b>Outside inputs:</b> stock price feed, IRS tax rules.</p></section>
-  <section><div class="sechead"><h2>Stakeholders</h2><p class="sub">Managed by power and interest. Leadership and users are managed closely.</p></div>
+  <section><div class="sechead"><h2>Stakeholders</h2></div>
     <div class="card scroll"><table><thead><tr><th>Stakeholder</th><th>Power</th><th>Interest</th><th>What they need</th><th>How we manage them</th></tr></thead><tbody>
     ${STAKE.map(([n, pw, it, need, how]) => `<tr><td><b>${n}</b></td><td>${pw}</td><td>${it}</td><td>${need}</td><td>${how}</td></tr>`).join("")}</tbody></table></div></section>
-  <section><div class="sechead"><h2>Who has to say yes</h2><p class="sub">Nothing moves past a gate without these sign-offs.</p></div>
-    <div class="facts">${APPROVERS.map(([w, what]) => `<div class="card fact"><span class="eyebrow">Approver</span><b>${w}</b><span class="s">${what}</span></div>`).join("")}</div></section>`;
+  <section><div class="sechead"><h2>Who has to say yes</h2></div>
+    <div class="facts">${APPROVERS.map(([w, what]) => `<div class="card fact appr"><b>${w}</b><span class="s">${what}</span></div>`).join("")}</div></section>`;
 
   // ---- milestones
   const msRows = A.ms.map(m => {
@@ -1541,11 +1546,11 @@ function render(plan, A, opt, source) {
       <div class="card fact t-blue"><span class="eyebrow">Team size</span><b>${pk.of} people</b><span class="s">+ ${plan.resources.length - pk.of} vendors and services = ${plan.resources.length} resources in the file</span></div>
       <div class="card fact t-violet"><span class="eyebrow">Peak staffing</span><b>${pk.n} of ${pk.of} people</b><span class="s">week of ${fmtDate(pk.week)}</span></div>
       <div class="card fact ${pk.over.length ? "t-rose" : "t-green"}"><span class="eyebrow">Overloads</span><b>${pk.over.length ? plural(pk.over.length, "person") + " over" : "None"}</b><span class="s">${pk.over.length ? pk.over.map(r => r.name).join(", ") : "nobody above 100% in any week"}</span></div>
-      <div class="card fact t-amber"><span class="eyebrow">How overloads were avoided</span><span class="s">Each work package was sized to its owner's available hours, so no week goes over 100%. Rosa Okafor joins the comparison model only after her tax review ends, instead of doing both at once.</span></div>
+      <div class="card fact t-amber"><span class="eyebrow">How overloads were avoided</span><span class="s">Packages sized to each owner's hours. Rosa Okafor starts 6.4 after her tax review.</span></div>
     </div></section>
-  <section><div class="sechead"><h2>Who leads each WBS branch</h2><p class="sub">One named lead per level-1 branch. Hours are the lead's own hours in that branch, from the XML.</p></div>
+  <section><div class="sechead"><h2>Who leads each WBS branch</h2></div>
     <div class="card scroll"><table><thead><tr><th>WBS branch</th><th>Lead</th><th>Position</th><th class="r">Hours</th></tr></thead><tbody>${branchRows}</tbody></table></div></section>
-  <section><div class="sechead"><h2>Who is loaded when</h2><p class="sub">Each person’s title and weekly load, grouped by department. Hover a name for what they own.</p></div>
+  <section><div class="sechead"><h2>Who is loaded when</h2><p class="sub">Weekly load by person. Hover a name for what they own.</p></div>
     <div class="card chart"><div class="legend"><span><i class="sw" style="background:var(--heat-1)"></i>Up to 25%</span><span><i class="sw" style="background:var(--heat-2)"></i>50%</span><span><i class="sw" style="background:var(--heat-3)"></i>75%</span><span><i class="sw" style="background:var(--heat-4)"></i>100%</span>
       <span><i class="sw" style="background:var(--critical)"></i>Over 100%</span></div>
     <div class="scrollx">${plan.resources.length ? heatmap(plan) : `<p class="sub">No resources in this plan.</p>`}</div></div></section>`;
@@ -1568,23 +1573,23 @@ function render(plan, A, opt, source) {
         <div class="alloc-r total"><i></i><b>Budget at completion</b><span class="one">Labor + materials + contracts = BAC</span><span class="v">${fmtMoneyFull(bacSum)}</span><span class="p">${Math.round(100 * bacSum / allocSum)}%</span></div>
         ${alloc.slice(3).map(allocRow).join("")}
         <div class="alloc-r total"><i></i><b>Total budget</b><span class="one">BAC + reserve + held by sponsor</span><span class="v">${fmtMoneyFull(alloc.reduce((t, a) => t + a[2], 0))}</span><span class="p">100%</span></div></div></div></section>
-  <section><div class="sechead"><h2>Cost baseline</h2><p class="sub">${A.started ? `At the status date: PV ${fmtMoney(A.pv)}, EV ${fmtMoney(A.ev)}${A.cpi !== null ? `, CPI ${A.cpi.toFixed(2)}` : ""}${A.spi !== null ? `, SPI ${A.spi.toFixed(2)}` : ""}.` : `Cumulative BCWS on the same Jan to Sep timeline as the Gantt. Spending peaks in ${peakM.label} (${fmtMoney(peakM.amt)}) when the three build tracks run at once.`}</p></div>
+  <section><div class="sechead"><h2>Cost baseline</h2><p class="sub">${A.started ? `At the status date: PV ${fmtMoney(A.pv)}, EV ${fmtMoney(A.ev)}${A.cpi !== null ? `, CPI ${A.cpi.toFixed(2)}` : ""}${A.spi !== null ? `, SPI ${A.spi.toFixed(2)}` : ""}.` : `Same Jan to Sep timeline as the Gantt.`}</p></div>
     <div class="two"><div class="card chart fill"><div class="legend"><span class="title">Cumulative BCWS</span><span><i class="sw" style="background:var(--accent);height:3px"></i>BCWS (planned)</span>${opt.reserve > 0 ? `<span><i class="sw" style="background:var(--warn);height:2px"></i>Plus reserve</span>` : ""}<span><i class="sw" style="background:var(--critical);height:2px"></i>Budget</span></div>${scurve(plan, A, opt)}</div>
     <div class="card chart"><div class="legend"><span class="title">By phase</span></div><div class="bars">${phases.map(p => `<div class="bar" data-tip="${esc(`<b>${esc(p.name)}</b><br>${fmtMoneyFull(p.cost)} · ${Math.round(100 * p.cost / Math.max(1, A.total))}% of plan`)}"><span>${esc(p.name)}</span><div class="track"><div class="fill" style="width:${100 * p.cost / maxPhase}%"></div></div><span class="v">${fmtMoney(p.cost)}</span></div>`).join("")}<div class="bar total"><span>Total = BAC</span><span></span><span class="v">${fmtMoneyFull(phases.reduce((t, p) => t + p.cost, 0))}</span></div></div></div></div></section>
-  <section><div class="sechead"><h2>Reserve and control</h2><p class="sub">The reserve is priced from five risks. Earned value is checked every two weeks.</p></div>
-    <div class="two"><div class="card chart"><div class="legend"><span class="title">How the ${fmtMoney(opt.reserve)} reserve was sized</span></div><div class="bars">${MR_ITEMS.map(([n, why, v]) => `<div class="bar" data-tip="${esc(`<b>${n}</b><br>${why}<br>${fmtMoneyFull(v)}`)}"><span>${n}</span><div class="track"><div class="fill" style="width:${100 * v / mrMax}%;background:var(--warn)"></div></div><span class="v">${fmtMoney(v)}</span></div>`).join("")}</div><p class="note-s">Five items total ${fmtMoneyFull(MR_ITEMS.reduce((s, m) => s + m[2], 0))}, rounded to ${fmtMoney(opt.reserve)}. PM approves draws up to $10K.</p></div>
+  <section><div class="sechead"><h2>Reserve and control</h2></div>
+    <div class="two"><div class="card chart"><div class="legend"><span class="title">How the ${fmtMoney(opt.reserve)} reserve was sized</span></div><div class="bars">${MR_ITEMS.map(([n, why, v]) => `<div class="bar" data-tip="${esc(`<b>${n}</b><br>${why}<br>${fmtMoneyFull(v)}`)}"><span>${n}</span><div class="track"><div class="fill" style="width:${100 * v / mrMax}%;background:var(--warn)"></div></div><span class="v">${fmtMoney(v)}</span></div>`).join("")}</div><p class="note-s">Total ${fmtMoneyFull(MR_ITEMS.reduce((s, m) => s + m[2], 0))}, rounded to ${fmtMoney(opt.reserve)}.</p></div>
     <div class="card chart"><div class="legend"><span class="title">Earned value thresholds</span><span>CPI and SPI</span></div><div class="evm">
       <div class="evm-r">${pill("good", "Green")}<span>0.95 or higher</span><span class="m">No action</span></div>
       <div class="evm-r">${pill("warn", "Yellow")}<span>0.90 to 0.95</span><span class="m">Or a critical package up to 2 days late</span></div>
       <div class="evm-r">${pill("critical", "Red")}<span>Below 0.90</span><span class="m">Recovery plan within a week</span></div>
-    </div><p class="note-s">Checked every 2 weeks. By G7 (Jun 16), $383K (73%) should be earned.</p></div></div></section>`;
+    </div><p class="note-s">Checked every 2 weeks.</p></div></div></section>`;
 
   // ---- risks
   const risks = RISKS.map(r => ({ r, tasks: r.show && plan.leaves.some(t => r.show.includes(t.wbs)) ? plan.leaves.filter(t => r.show.includes(t.wbs)) : plan.leaves.filter(t => r.keys.some(k => t.name.toLowerCase().includes(k))) }));
-  P.risks = `<section><div class="sechead"><h2>Top 3 risks</h2><p class="sub">From the team charter. Each has a rating, an owner, a response and reserve money behind it.</p></div>
+  P.risks = `<section><div class="sechead"><h2>Top 3 risks</h2></div>
     <div class="risks">${risks.map((x, ri) => { const c = x.tasks.filter(t => t.critical).length, [lk, im, rt] = x.r.rating;
-      return `<div class="card risk"><div class="about"><div class="rk-head"><span class="rk-n">${ri + 1}</span><h3>${esc(x.r.name)}</h3><span class="rk-badge rk-${rt.toLowerCase()}">${rt}</span></div><p>${esc(x.r.why)}</p>
-      <dl class="rk"><dt>Rating</dt><dd>${lk} likelihood, ${im.toLowerCase()} impact. ${esc(x.r.basis)}</dd>
+      return `<div class="card risk"><div class="about"><div class="rk-head"><span class="rk-n">${ri + 1}</span><h3>${esc(x.r.name)}</h3><span class="rk-badge rk-${rt.toLowerCase()}">${rt}</span></div>
+      <dl class="rk"><dt>Rating</dt><dd>${lk} likelihood, ${im.toLowerCase()} impact</dd>
       <dt>Owner</dt><dd><b>${esc(x.r.owner)}</b>, ${esc((STAFF[x.r.owner] || [""])[0])}</dd>
       <dt>Response</dt><dd>${esc(x.r.response)}</dd>
       <dt>Reserve</dt><dd>${fmtMoneyFull(x.r.reserve)} of the ${fmtMoney(opt.reserve)} reserve</dd></dl></div>
@@ -1609,10 +1614,9 @@ function render(plan, A, opt, source) {
   P.product = productTab(plan, A);
   // Five views, in the order the assignment lists them. Source is the traceability panel.
   const askAgain = `<section aria-label="The ask"><div class="card ask t-blue"><span class="eyebrow">The ask, again</span><p>Approve ${fmtMoney(A.total + opt.reserve)} (${fmtMoney(A.total)} baseline + ${fmtMoney(opt.reserve)} reserve) and ${plural(plan.nDays, "working day")}, ${fmtDate(plan.projStart)} to ${fmtDateY(A.finishDate)}.</p></div></section>`;
-  const escal = `<section><div class="sechead"><h2>How decisions and problems are escalated</h2><p class="sub">Strong matrix: staff report to their department for skills and to the PM for this project. Problems go up one level at a time.</p></div>
+  const escal = `<section><div class="sechead"><h2>How decisions and problems are escalated</h2><p class="sub">Problems go up one level at a time.</p></div>
     <div class="card scroll"><table class="escal"><thead><tr><th>Level</th><th>Who</th><th>When it goes to them</th><th>What they can decide</th><th class="r">How fast</th></tr></thead><tbody>
-    ${ESCALATE.map(([w, when, can, fast], i) => `<tr><td class="num">${i + 1}</td><td><b>${w}</b></td><td>${when}</td><td>${can}</td><td class="r">${fast}</td></tr>`).join("")}</tbody></table></div>
-    <p class="ops-note">Earned value is posted every 2 weeks by the cost analyst (Samuel Diallo). Technical disputes go to the principal systems engineer (Yara Osei) before the PM.</p></section>`;
+    ${ESCALATE.map(([w, when, can, fast], i) => `<tr><td class="num">${i + 1}</td><td><b>${w}</b></td><td>${when}</td><td>${can}</td><td class="r">${fast}</td></tr>`).join("")}</tbody></table></div></section>`;
   const V = { ask: P.overview, scope: P.scope, people: P.people + escal, schedule: P.milestones + P.schedule + P.critical, cost: P.cost + P.risks + askAgain, source: P.source + P.health + P.method };
   const TABS = [["ask", "1 · Project and ask"], ["scope", "2 · Scope and stakeholders"], ["people", "3 · Organization and staffing"], ["schedule", "4 · Schedule"], ["cost", "5 · Cost and risk"], ["source", "Source"]];
   if (!V[state.tab]) state.tab = "ask";
@@ -1620,6 +1624,7 @@ function render(plan, A, opt, source) {
     <div class="panel" role="tabpanel" style="display:flex;flex-direction:column;gap:28px;min-width:0">${V[state.tab]}</div>`;
   $("out").querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.tab; try { localStorage.setItem("planhealth:tab", state.tab); } catch (e) {} render(plan, A, opt, source); }));
   bindProduct(); bindSource();
+  { const f = document.querySelector("footer"); if (f) f.hidden = state.tab !== "source"; }
   $("h-src").onclick = () => { const t = document.querySelector('.tab[data-tab="source"]'); if (t) t.click(); };
   const cc = $("c-crit"); if (cc) cc.addEventListener("change", e => { state.critOnly = e.target.checked; update(); });
 }
