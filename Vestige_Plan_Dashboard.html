@@ -382,9 +382,17 @@ h2 { font-size: 19px; font-weight: 600; color: var(--navy); }
 .sechead .sub { max-width: 90ch; }
 
 /* product statement at the top of view 1 */
-.whatis { display: flex; flex-direction: column; gap: 8px; padding-bottom: 4px; }
-.whatis .lead { font-size: 24px; line-height: 1.35; font-weight: 600; color: var(--navy); max-width: 46ch; margin: 0; }
-.whatis .sub { font-size: 15px; max-width: 80ch; margin: 0; }
+.whatis { display: flex; flex-direction: column; gap: 16px; }
+.whatis .lead { font-size: 24px; line-height: 1.35; font-weight: 600; color: var(--navy); max-width: 64ch; margin: 0; }
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); }
+.how > div { display: flex; align-items: center; gap: 12px; padding: 14px 18px; font-size: 15px; color: var(--ink); }
+.how > div + div { border-left: 1px solid var(--line); }
+.how .n { width: 26px; height: 26px; flex: none; display: grid; place-items: center; background: var(--navy); color: #fff; border-radius: 4px; font-weight: 600; font-size: 13px; }
+@media (max-width: 760px) { .how { grid-template-columns: 1fr; } .how > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+
+/* heading and its note on one line (all views except Schedule) */
+.panel:not([data-tab="schedule"]) .sechead { flex-direction: row; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 24px; }
+.panel:not([data-tab="schedule"]) .sechead .sub { text-align: right; max-width: 70ch; }
 
 /* sections: navy heading over a thin blue rule */
 .sechead { padding-top: 16px; border-top: 1px solid var(--blue-line); gap: 4px; }
@@ -1413,8 +1421,9 @@ function render(plan, A, opt, source) {
   const sevCount = A.findings.length;
   const TINT = { good: "green", warn: "amber", serious: "orange", critical: "rose" };
   const pk = peakStaff(plan);
-  P.overview = `<section aria-label="What Vestige is" class="whatis"><span class="eyebrow">What Vestige is</span><p class="lead">Vestige shows employees with stock options or RSUs what they keep, what they forfeit and what they owe in tax if they leave their job, before they decide.</p><p class="sub">Enter your equity grant and a job offer. A rule-based engine calculates vesting, forfeiture and tax, compares staying with leaving, and AI explains the result in plain English. Web and mobile.</p></section>
-  <section aria-label="The problem"><div class="sechead"><h2>The problem</h2><p class="sub">Example: leave 2.5 years into a 4-year vest and you forfeit $15,000 of a $40,000 grant.</p></div>
+  P.overview = `<section aria-label="What Vestige is" class="whatis"><p class="lead">Vestige shows employees what they keep, forfeit and owe in tax if they leave a job before their stock vests.</p>
+    <div class="how"><div><span class="n">1</span><span>Enter your equity grant and a job offer</span></div><div><span class="n">2</span><span>A rule-based engine calculates vesting, forfeiture and tax</span></div><div><span class="n">3</span><span>AI explains staying versus leaving in plain English</span></div></div></section>
+  <section aria-label="The problem"><div class="sechead"><h2>The problem</h2><p class="sub">Example: leaving 2.5 years into a 4-year vest forfeits $15,000 of a $40,000 grant.</p></div>
     <div class="facts">${PROBLEM.map(([e, b, t]) => `<div class="card fact"><span class="eyebrow">${e}</span><b>${b}</b><span class="s">${t}</span></div>`).join("")}</div></section>
   <section aria-label="Plan and ask"><div class="sechead"><h2>The plan and the ask</h2></div>
     <div class="facts">
@@ -1621,7 +1630,7 @@ function render(plan, A, opt, source) {
   const TABS = [["ask", "1 · Project and ask"], ["scope", "2 · Scope and stakeholders"], ["people", "3 · Organization and staffing"], ["schedule", "4 · Schedule"], ["cost", "5 · Cost and risk"], ["source", "Source"]];
   if (!V[state.tab]) state.tab = "ask";
   $("out").innerHTML = `<nav class="tabs" role="tablist">${TABS.map(([k, l]) => `<button class="tab${k === "source" ? " tab-src" : ""}" role="tab" data-tab="${k}" aria-selected="${state.tab === k}">${l}</button>`).join("")}</nav>
-    <div class="panel" role="tabpanel" style="display:flex;flex-direction:column;gap:28px;min-width:0">${V[state.tab]}</div>`;
+    <div class="panel" role="tabpanel" data-tab="${state.tab}" style="display:flex;flex-direction:column;gap:28px;min-width:0">${V[state.tab]}</div>`;
   $("out").querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { state.tab = b.dataset.tab; try { localStorage.setItem("planhealth:tab", state.tab); } catch (e) {} render(plan, A, opt, source); }));
   bindProduct(); bindSource();
   { const f = document.querySelector("footer"); if (f) f.hidden = state.tab !== "source"; }
