@@ -1422,7 +1422,7 @@ function render(plan, A, opt, source) {
   const TINT = { good: "green", warn: "amber", serious: "orange", critical: "rose" };
   const pk = peakStaff(plan);
   P.overview = `<section aria-label="What Vestige is" class="whatis"><p class="lead">Vestige shows employees what they keep, forfeit and owe in tax if they leave a job before their stock vests.</p>
-    <div class="how"><div><span class="n">1</span><span>Enter your equity grant and a job offer</span></div><div><span class="n">2</span><span>A rule-based engine calculates vesting, forfeiture and tax</span></div><div><span class="n">3</span><span>AI explains staying versus leaving in plain English</span></div></div></section>
+    <div class="how"><div><span class="n">1</span><span>Enter your equity grant and a job offer</span></div><div><span class="n">2</span><span>Our engine calculates vesting, forfeiture and tax</span></div><div><span class="n">3</span><span>AI explains staying versus leaving in plain English</span></div></div></section>
   <section aria-label="The problem"><div class="sechead"><h2>The problem</h2><p class="sub">Example: leaving 2.5 years into a 4-year vest forfeits $15,000 of a $40,000 grant.</p></div>
     <div class="facts">${PROBLEM.map(([e, b, t]) => `<div class="card fact"><span class="eyebrow">${e}</span><b>${b}</b><span class="s">${t}</span></div>`).join("")}</div></section>
   <section aria-label="Plan and ask"><div class="sechead"><h2>The plan and the ask</h2></div>
