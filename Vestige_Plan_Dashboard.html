@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
-<title>Vestige Plan Health</title>
+<title>Vestige Project Plan</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* Light, card-based layout on an 8px grid. Every card shares one padding (24px) and one radius,
@@ -508,7 +508,7 @@ table.xcheck .xn { display: block; font-size: 12px; color: var(--muted); }
   <div class="top">
     <div class="titleblock">
       <div class="eyebrow-row"><span class="eyebrow">SYSEN 5930 · Team SAINTS</span><span class="chip" id="h-src"></span></div>
-      <h1 id="h-title">Plan Health</h1>
+      <h1 id="h-title">Project Plan</h1>
       <div class="meta" id="h-sub"></div>
     </div>
     <div class="controls">
@@ -1393,7 +1393,7 @@ function bindProduct() {
 
 function render(plan, A, opt, source) {
   const [bsev, bword] = band(A.score);
-  $("h-title").textContent = `${plan.shortName} Plan Health`;
+  $("h-title").textContent = `${plan.shortName} Project Plan`;
   const dot = `<span class="dot"></span>`;
   $("h-sub").innerHTML = [`<span>${fmtDate(plan.projStart)} to ${fmtDateY(A.finishDate)}</span>`, `<span>${plural(A.work.length, "work package")}</span>`, `<span>${plural(A.ms.length, "milestone")}</span>`, `<span>${plural(plan.resources.length, "resource")}</span>`].join(dot);
   $("h-src").textContent = `${source} · exported from ProjectLibre`;
