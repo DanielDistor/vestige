@@ -1589,7 +1589,7 @@ function render(plan, A, opt, source) {
   P.risks = `<section><div class="sechead"><h2>Top 3 risks</h2></div>
     <div class="risks">${risks.map((x, ri) => { const c = x.tasks.filter(t => t.critical).length, [lk, im, rt] = x.r.rating;
       return `<div class="card risk"><div class="about"><div class="rk-head"><span class="rk-n">${ri + 1}</span><h3>${esc(x.r.name)}</h3><span class="rk-badge rk-${rt.toLowerCase()}">${rt}</span></div>
-      <dl class="rk"><dt>Rating</dt><dd>${lk} likelihood, ${im.toLowerCase()} impact</dd>
+      <dl class="rk"><dt>Scored as</dt><dd>${lk} likelihood, ${im.toLowerCase()} impact</dd>
       <dt>Owner</dt><dd><b>${esc(x.r.owner)}</b>, ${esc((STAFF[x.r.owner] || [""])[0])}</dd>
       <dt>Response</dt><dd>${esc(x.r.response)}</dd>
       <dt>Reserve</dt><dd>${fmtMoneyFull(x.r.reserve)} of the ${fmtMoney(opt.reserve)} reserve</dd></dl></div>
