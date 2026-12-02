@@ -1403,9 +1403,9 @@ function render(plan, A, opt, source) {
   const sevCount = A.findings.length;
   const TINT = { good: "green", warn: "amber", serious: "orange", critical: "rose" };
   const pk = peakStaff(plan);
-  P.overview = `<section aria-label="The problem"><div class="sechead"><h2>The problem</h2><p class="sub">Employees who leave a job before their equity vests can lose a large part of it, and most can't work out how much before they decide. For example, leaving 2.5 years into a 4-year vest forfeits about $15,000 of a $40,000 grant.</p></div>
+  P.overview = `<section aria-label="The problem"><div class="sechead"><h2>The problem Vestige solves</h2><p class="sub">Millions of employees are paid partly in stock options and RSUs, but few can tell what they would give up by changing jobs. Vestige answers that before they decide: enter your equity grant and a job offer, and it shows what you keep, what you forfeit and what you owe in tax, explained in plain English. For example, leaving 2.5 years into a 4-year vest forfeits about $15,000 of a $40,000 grant.</p></div>
     <div class="facts">${PROBLEM.map(([e, b, t]) => `<div class="card fact"><span class="eyebrow">${e}</span><b>${b}</b><span class="s">${t}</span></div>`).join("")}</div></section>
-  <section aria-label="Plan and ask"><div class="sechead"><h2>The plan and the ask</h2><p class="sub">Vestige is a web and mobile tool that shows what you keep, lose and owe in tax if you leave a job, explained in plain English. Plan read from ${esc(source)}.</p></div>
+  <section aria-label="Plan and ask"><div class="sechead"><h2>The plan and the ask</h2><p class="sub">The plan to build Vestige as a web and mobile tool, read from ${esc(source)}.</p></div>
     <div class="facts">
       <div class="card fact t-blue"><span class="eyebrow">Duration</span><b>${plural(plan.nDays, "working day")}</b><span class="s">Monday to Friday calendar</span></div>
       <div class="card fact t-green"><span class="eyebrow">Start and finish</span><b>${fmtDate(plan.projStart)} to ${fmtDate(A.finishDate)}</b><span class="s">${A.finishDate.getFullYear()} · ${A.marginDays >= 0 ? `${fmtDays(A.marginDays)} inside the ${opt.months}-month limit` : `${fmtDays(-A.marginDays)} past the limit`}</span></div>
