@@ -1403,7 +1403,7 @@ function render(plan, A, opt, source) {
   const sevCount = A.findings.length;
   const TINT = { good: "green", warn: "amber", serious: "orange", critical: "rose" };
   const pk = peakStaff(plan);
-  P.overview = `<section aria-label="The problem"><div class="sechead"><h2>The problem</h2><p class="sub">A $40,000 grant left 2.5 years into a 4-year vest forfeits about $15,000. Most people can't work that out.</p></div>
+  P.overview = `<section aria-label="The problem"><div class="sechead"><h2>The problem</h2><p class="sub">Employees who leave a job before their equity vests can lose a large part of it, and most can't work out how much before they decide. For example, leaving 2.5 years into a 4-year vest forfeits about $15,000 of a $40,000 grant.</p></div>
     <div class="facts">${PROBLEM.map(([e, b, t]) => `<div class="card fact"><span class="eyebrow">${e}</span><b>${b}</b><span class="s">${t}</span></div>`).join("")}</div></section>
   <section aria-label="Plan and ask"><div class="sechead"><h2>The plan and the ask</h2><p class="sub">Vestige is a web and mobile tool that shows what you keep, lose and owe in tax if you leave a job, explained in plain English. Plan read from ${esc(source)}.</p></div>
     <div class="facts">
